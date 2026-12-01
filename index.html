@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, Kak🎄</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg1:#fff4ec; --bg2:#ffd9d2; --card:#ffffff; --text:#3b1f24; --muted:#8a5a62;
+  --accent:#c62839; --accent2:#2f7d4f; --snow:#ffffff; --snowshadow:rgba(198,40,57,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg1:#0f2a1f; --bg2:#1b0d12; --card:#2a1a20; --text:#fbeeee; --muted:#d9a9b0;
+    --accent:#ff6b7a; --accent2:#7ddc9f; --snow:#ffffff; --snowshadow:rgba(255,255,255,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg1:#0f2a1f; --bg2:#1b0d12; --card:#2a1a20; --text:#fbeeee; --muted:#d9a9b0;
+  --accent:#ff6b7a; --accent2:#7ddc9f; --snow:#ffffff; --snowshadow:rgba(255,255,255,.4);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:24px 16px; font-family:Georgia,"Times New Roman",serif; color:var(--text);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)); overflow-x:hidden;
+}
+.flake{position:fixed; top:-20px; color:var(--snow); text-shadow:0 0 6px var(--snowshadow);
+  pointer-events:none; animation:fall linear infinite; z-index:0; user-select:none}
+@keyframes fall{to{transform:translateY(110vh) translateX(40px) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+main{position:relative; z-index:1; width:100%; max-width:420px; text-align:center}
+.tree{font-size:56px; margin-bottom:8px}
+h1{font-size:26px; margin:0 0 6px; color:var(--accent)}
+.sub{color:var(--muted); font-size:15px; margin:0 0 24px; font-style:italic}
+button{
+  font:inherit; font-size:17px; cursor:pointer; border:0; border-radius:999px;
+  padding:14px 28px; background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(198,40,57,.35);
+  transition:transform .15s;
+}
+button:active{transform:scale(.96)}
+.env{font-size:96px; cursor:pointer; display:inline-block; animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.card{
+  display:none; background:var(--card); border-radius:20px; padding:28px 24px; text-align:left;
+  box-shadow:0 10px 30px rgba(0,0,0,.18); border-top:6px solid var(--accent2); line-height:1.7;
+}
+.card.show{display:block; animation:pop .6s ease}
+@keyframes pop{from{opacity:0; transform:translateY(20px) scale(.96)}}
+.card p{margin:0 0 14px; font-size:17px}
+.sign{text-align:right; color:var(--accent); font-style:italic; margin:0}
+.hint{margin-top:18px; color:var(--muted); font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <div id="intro">
+    <div class="tree">🎄</div>
+    <h1>Merry Christmas🎄</h1>
+    <p class="sub">Ada ucapan kecil buat kamu.</p>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Buka kado">🎁</div>
+    <p class="hint">Ketuk kadonya ya</p>
+  </div>
+
+  <div class="card" id="card">
+    <h1 id="title">Merry Christmas, Kak Stefanie 🎄</h1>
+    <p>Semoga hari ini terasa pelan dan hangat, dengan banyak tawa, makanan enak, dan orang-orang yang kamu sayang di sekitarmu.</p>
+    <p>Tahun ini lewat begitu cepat. Ada yang berat, ada yang menyenangkan, dan semoga kamu bisa menengok ke belakang dengan rasa bangga, karena kamu sudah melewatinya dengan baik.</p>
+    <p>Terima kasih sudah jadi orang yang menyenangkan diajak ngobrol. Kadang obrolan kecil justru yang paling diingat, dan ngobrol sama kamu salah satunya.</p>
+    <p>Semoga tahun depan membawa kabar-kabar baik, rezeki yang cukup, dan alasan-alasan baru untuk tersenyum. Kamu pantas mendapatkannya.</p>
+    <p class="sign">Salam hangat,<br><span id="dari"></span></p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var NAMA = "Kak Stefanie"; // ganti dengan nama dia
+  var DARI = "Nopal"; // ganti dengan namamu
+  document.getElementById("title").textContent = "Merry Christmas, " + NAMA;
+  document.getElementById("dari").textContent = DARI + " 🎄";
+
+  var env = document.getElementById("env");
+  function open(){
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("card").classList.add("show");
+  }
+  env.addEventListener("click", open);
+  env.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ open(); } });
+
+  var marks = ["❄","❅","❆","✦"];
+  for(var i=0;i<28;i++){
+    var f = document.createElement("span");
+    f.className = "flake";
+    f.textContent = marks[i % marks.length];
+    f.style.left = Math.random()*100 + "vw";
+    f.style.fontSize = (10 + Math.random()*16) + "px";
+    f.style.animationDuration = (7 + Math.random()*9) + "s";
+    f.style.animationDelay = (-Math.random()*12) + "s";
+    f.style.opacity = (0.5 + Math.random()*0.5).toFixed(2);
+    document.body.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
